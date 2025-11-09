@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>📚 Sistema de Gerenciamento da Biblioteca</h1>
+
+    <div class="container">
+        <h2>Gerenciar Livros</h2>
+
+        <form id="form-livro">
+            <input type="hidden" id="livro-id"> <input type="text" id="livro-titulo" placeholder="Título" required>
+            <input type="text" id="livro-autor" placeholder="Autor" required>
+            <input type="number" id="livro-ano" placeholder="Ano de Publicação">
+            <select id="livro-status">
+                <option value="Disponível">Disponível</option>
+                <option value="Emprestado">Emprestado</option>
+            </select>
+            <button type="submit">Salvar Livro</button>
+        </form>
+
+        <h3>Livros Cadastrados</h3>
+        <table id="tabela-livros">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Ano</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela-livros">
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2>Gerenciar Usuários</h2>
+
+        <form id="form-usuario">
+            <input type="text" id="usuario-nome" placeholder="Nome" required>
+            <input type="email" id="usuario-email" placeholder="Email" required>
+            <button type="submit">Salvar Usuário</button>
+        </form>
+
+        <h3>Usuários Cadastrados</h3>
+        <table id="tabela-usuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="corpo-tabela-usuarios">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
