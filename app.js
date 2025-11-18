@@ -1,12 +1,5 @@
-// Define a URL base da nossa API Flask
-// Nosso frontend e backend estão rodando na mesma máquina (localhost)
-// O backend está na porta 5000.
 const API_URL = 'http://127.0.0.1:5000';
 
-/**
- * Event Listener que é acionado quando o conteúdo do HTML 
- * foi completamente carregado.
- */
 document.addEventListener('DOMContentLoaded', () => {
     // Assim que a página carregar, buscamos e exibimos os livros e usuários
     carregarLivros();
@@ -56,9 +49,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-/**
- * Função para carregar os livros da API e exibir na tabela.
- */
+// Função para carregar os livros da API e exibir na tabela.
+
 async function carregarLivros() {
     // Faz uma requisição GET para a rota /livros
     try {
@@ -97,9 +89,8 @@ async function carregarLivros() {
     }
 }
 
-/**
- * Função para carregar os usuários da API e exibir na tabela.
- */
+//Função para carregar os usuários da API e exibir na tabela.
+
 async function carregarUsuarios() {
     try {
         // Faz uma requisição GET para a rota /usuarios
@@ -254,9 +245,8 @@ async function excluirLivro(id) {
     }
 }
 
-/**
- * Função para EXCLUIR um usuário.
- */
+// Função para EXCLUIR um usuário.
+
 async function excluirUsuario(id) {
     if (!confirm(`Tem certeza que deseja excluir o usuário ID ${id}?`)) {
         return;
@@ -281,9 +271,8 @@ async function excluirUsuario(id) {
     }
 }
 
-/**
- * Função para carregar dados de UM livro no formulário para edição.
- */
+// Função para carregar dados de UM livro no formulário para edição.
+
 async function prepararEdicaoLivro(id) {
     try {
         // 1. Busca os dados do livro específico na API

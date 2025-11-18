@@ -1,22 +1,16 @@
 import os
 from flask import Flask, jsonify, request
 from flask_sqlalchemy import SQLAlchemy
-from flask_cors import CORS # Importa o CORS
-
-# --- CONFIGURAÇÃO INICIAL ---
+from flask_cors import CORS
 
 # Define o caminho absoluto para o diretório do app
 basedir = os.path.abspath(os.path.dirname(__file__))
 
-# Inicializa o aplicativo Flask
 app = Flask(__name__)
 
-# Habilita o CORS para permitir que o frontend (em outra 'origem') 
-# acesse nossa API
 CORS(app) 
 
 # Configura o banco de dados SQLite
-# O arquivo 'biblioteca.db' será criado no mesmo diretório
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'biblioteca.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -270,4 +264,4 @@ if __name__ == '__main__':
     with app.app_context():
         db.create_all()
         
-    app.run(debug=True, port=5000) # Roda o servidor na porta 5000
+    app.run(debug=True, port=5000) 
